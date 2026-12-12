@@ -1,4 +1,6 @@
 # Python-generated files
+configs/edge_cloud/*.local.yaml
+.env
 __pycache__/
 *.py[oc]
 build/
@@ -12,8 +14,11 @@ wheels/
 
 # Virtual environments
 .venv
+.venv-planner/
 
 # Logs and databases
+scenes/generated/
+/results/
 wandb
 logs
 agents

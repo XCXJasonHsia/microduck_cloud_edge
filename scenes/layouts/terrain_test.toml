@@ -1,0 +1,19 @@
+# Positions mark the beginning of the slope or the first riser.
+ramps = [
+  {xy=[1.05, 0], angle_deg=3, length=1.1, width=0.55},
+  {xy=[1.05, -0.75], angle_deg=5, length=1.1, width=0.55},
+  {xy=[1.05, 0.75], angle_deg=10, length=1.1, width=0.55},
+  {xy=[1.05, 1.50], angle_deg=15, length=1.1, width=0.55},
+]
+stairs = [
+  {xy=[-0.35, -1.9], height=0.005, depth=0.16, width=0.5, count=4},
+  {xy=[0.65, -1.9], height=0.01, depth=0.16, width=0.5, count=4},
+  {xy=[1.65, -1.9], height=0.02, depth=0.16, width=0.5, count=4},
+]
+bumps = [
+  {xy=[-0.65, 0], radius=0.008, width=0.64},
+  {xy=[-0.95, 0], radius=0.012, width=0.64},
+]
+rough = [
+  {xy=[-1.7, -1.4], length=1.6, width=1.3, height=0.015, seed=42},
+]

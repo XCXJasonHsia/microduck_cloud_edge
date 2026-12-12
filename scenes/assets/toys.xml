@@ -1,0 +1,34 @@
+<library>
+  <!-- Body origin at centre. Mass split among the contact primitives. -->
+  <body name="ball">
+    <geom type="sphere" size=".035" mass=".025" rgba=".96 .20 .08 1" friction=".8 .001 .0001"/>
+  </body>
+  <body name="cube">
+    <geom type="box" size=".0125 .0125 .0125" mass=".008" material="ochre"/>
+  </body>
+  <body name="peg">
+    <geom type="cylinder" size=".0075 .015" mass=".005" rgba=".85 .12 .32 1"/>
+  </body>
+  <body name="bone">
+    <geom type="capsule" fromto="0 -.022 0 0 .022 0" size=".004" mass=".004" material="linen"/>
+    <geom type="sphere" pos="0 -.022 0" size=".008" mass=".003" rgba=".95 .24 .10 1"/>
+    <geom type="sphere" pos="0 .022 0" size=".008" mass=".003" rgba=".95 .24 .10 1"/>
+  </body>
+  <body name="ring">
+    <geom type="capsule" fromto="-.008 -.019 0 .008 -.019 0" size=".0035" mass=".00075" material="teal"/>
+    <geom type="capsule" fromto=".008 -.019 0 .019 -.008 0" size=".0035" mass=".00075" material="teal"/>
+    <geom type="capsule" fromto=".019 -.008 0 .019 .008 0" size=".0035" mass=".00075" material="teal"/>
+    <geom type="capsule" fromto=".019 .008 0 .008 .019 0" size=".0035" mass=".00075" material="teal"/>
+    <geom type="capsule" fromto=".008 .019 0 -.008 .019 0" size=".0035" mass=".00075" material="teal"/>
+    <geom type="capsule" fromto="-.008 .019 0 -.019 .008 0" size=".0035" mass=".00075" material="teal"/>
+    <geom type="capsule" fromto="-.019 .008 0 -.019 -.008 0" size=".0035" mass=".00075" material="teal"/>
+    <geom type="capsule" fromto="-.019 -.008 0 -.008 -.019 0" size=".0035" mass=".00075" material="teal"/>
+  </body>
+  <body name="duck">
+    <geom type="ellipsoid" size=".024 .015 .012" mass=".009" material="ochre"/>
+    <geom type="sphere" pos=".012 0 .016" size=".012" mass=".0027" material="ochre"/>
+    <geom type="ellipsoid" pos=".024 0 .014" size=".007 .008 .003" mass=".0003" rgba="1 .22 .04 1"/>
+    <geom type="sphere" pos=".017 .010 .019" size=".0017" mass="0" material="walnut" contype="0" conaffinity="0"/>
+    <geom type="sphere" pos=".017 -.010 .019" size=".0017" mass="0" material="walnut" contype="0" conaffinity="0"/>
+  </body>
+</library>

@@ -2,6 +2,7 @@
 """Simple script to run ONNX policy inference in MuJoCo with rendering."""
 
 import argparse
+from contextlib import nullcontext
 import csv
 import json
 import math
@@ -1386,7 +1387,16 @@ def main():
                              "simulated legs (perfect IMU) and print each set's error against the "
                              "true trunk pose every second and at exit. Drives the robot around to "
                              "compare drift; combine with --odom-anchor-points to see each anchor.")
+    from mjlab_microduck.sim.vision_monitor import add_camera_args, camera_overlay
+    add_camera_args(parser)
+    parser.add_argument("--planner-url", help="Planning WebSocket URL, e.g. ws://127.0.0.1:8000/ws/robot")
+    parser.add_argument("--task", default="Stop and wait.", help="Natural-language planner task")
+    parser.add_argument("--planner-max-age", type=float, default=30, help="Maximum observation age in wall seconds")
     args = parser.parse_args()
+    if not args.camera and (args.depth or args.tof):
+        parser.error("--depth and --tof require the camera. Remove --no-camera.")
+    if args.planner_url and (not args.camera or args.record or args.planner_max_age <= 0):
+        parser.error("Planner requires camera, positive max age, and inference without --record")
 
     if not args.walking and not args.standing and not args.sitstand:
         parser.error("At least one of --walking, --standing or --sitstand must be provided")
@@ -1807,7 +1817,12 @@ def main():
     print("  A / E:            head_roll ±step")
     print("  SPACE:            reset head offset to zero")
 
-    with TerminalInput() as term, \
+    planner_context = nullcontext(None)
+    if args.planner_url:
+        from mjlab_microduck.edge_cloud.edge import planner_control
+        planner_context = planner_control(args, policy)
+
+    with planner_context as planner, camera_overlay(model, data, args) as vision, TerminalInput() as term, \
          mujoco.viewer.launch_passive(model, data, show_left_ui=False, show_right_ui=False) as viewer:
         odom_overlay = OdomAnchorOverlay(model, load_odom_anchor_sets(args.odom_anchor_points)) \
             if args.odom_anchor_points else None
@@ -1830,7 +1845,20 @@ def main():
                 step_start = time.time()
 
                 for key in term.get_keys():
+                    if planner is not None:
+                        planner.cancel()
                     handle_key(key)
+
+                if planner is not None:
+                    planner.tick(float(data.time), vision.latest if vision else None, {
+                        "policy_enabled": policy_enabled,
+                        "commanded_velocity": policy.vel_cmd.tolist(),
+                        "base_angular_velocity": policy.get_base_ang_vel().tolist(),
+                        "measured_body_velocity_mps": policy.quat_rotate_inverse(
+                            data.xquat[policy.trunk_base_id].astype(np.float32),
+                            data.qvel[_trunk_qvel_adr:_trunk_qvel_adr + 3].astype(np.float32),
+                        ).tolist(),
+                    })
 
                 if not policy_enabled and policy_enable_time is not None:
                     if step_start >= policy_enable_time:
@@ -1954,6 +1982,8 @@ def main():
                         odom_compare.print_status(data)
                 if odom_overlay is not None:
                     odom_overlay.draw(data, viewer.user_scn, odom_compare)
+                if vision is not None:
+                    vision.update(data, viewer)
                 viewer.sync()
 
                 elapsed = time.time() - step_start

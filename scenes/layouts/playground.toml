@@ -1,0 +1,8 @@
+objects = [
+  {asset="ball", position=[0.56, 0.0, 0.036]},
+  {asset="ring", position=[0.38, 0.28, 0.005]},
+  {asset="bone", position=[0.42, -0.28, 0.009]},
+  {asset="cube", position=[0.72, 0.25, 0.014]},
+  {asset="peg", position=[0.77, -0.34, 0.016]},
+  {asset="duck", position=[0.31, 0.54, 0.013], yaw_deg=-115},
+]

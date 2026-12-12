@@ -110,3 +110,20 @@ name = "pytorch-cu129"
 url = "https://download.pytorch.org/whl/cu129"
 # explicit: only packages that name this index resolve from it.
 explicit = true
+
+[dependency-groups]
+# Local simulation, edge communication and planning. Skip training with --only-group local.
+local = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "websockets>=15,<17",
+    "httpx>=0.28,<1",
+    "pydantic>=2.10,<3",
+    "PyYAML>=6,<7",
+    "Pillow>=11,<13",
+    "imageio-ffmpeg>=0.6,<1",
+    "numpy",
+    "mujoco==3.10.0",
+    "onnxruntime==1.24.4",
+    "better-actuator-models",
+]

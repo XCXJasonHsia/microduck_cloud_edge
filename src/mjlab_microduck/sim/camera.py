@@ -59,6 +59,25 @@ def to_uyvy(rgb: np.ndarray) -> bytes:
     return packed.tobytes()
 
 
+def orient_head_camera(model: mujoco.MjModel, name: str = "head_camera") -> int:
+    """Align the camera's -Z with the colocated head frame's +X before mj_forward."""
+    camera = model.camera(name)
+    site_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_SITE, name)
+    if site_id >= 0 and model.site_bodyid[site_id] == model.cam_bodyid[camera.id]:
+        # Both axes are in the parent body's coordinates. Leave a corrected model alone.
+        forward = np.empty(3)
+        optical = np.empty(3)
+        mujoco.mju_rotVecQuat(forward, np.array([1., 0., 0.]), model.site_quat[site_id])
+        mujoco.mju_rotVecQuat(optical, np.array([0., 0., -1.]), camera.quat)
+        if optical @ forward >= 0:
+            return camera.id
+    # Half turn about local right, preserving the physical mount's roll.
+    fixed = np.empty(4)
+    mujoco.mju_mulQuat(fixed, camera.quat, np.array([0., 1., 0., 0.]))
+    camera.quat[:] = fixed
+    return camera.id
+
+
 class Camera:
     """One duck's head camera, rendered on demand.
 
@@ -89,10 +108,7 @@ class Camera:
         #
         # Done here rather than in the MJCF, because that file belongs to the RL work and a camera
         # nothing in training uses is not worth a change they have to review.
-        turn = np.array([0.0, 1.0, 0.0, 0.0])  # 180 degrees about x, scalar-first
-        fixed = np.zeros(4)
-        mujoco.mju_mulQuat(fixed, model.cam_quat[self.camera], turn)
-        model.cam_quat[self.camera] = fixed
+        orient_head_camera(model, name)
         self.renderer = mujoco.Renderer(model, height=height, width=width)
         self.width = width
         self.height = height

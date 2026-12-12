@@ -1,5 +1,7 @@
 # Microduck RL
 
+端云协同原型的配置、Mock 测试与 DeepSeek 启动步骤见 [使用说明](docs/edge_cloud.md)。
+
 <img width="2215" height="884" alt="image" src="https://github.com/user-attachments/assets/5db7cc83-b3ce-4f7c-83f0-0572a63baed7" />
 
 

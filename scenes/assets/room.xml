@@ -1,0 +1,23 @@
+<room>
+  <asset>
+    <material name="oak" rgba=".73 .47 .25 1"/>
+    <material name="walnut" rgba=".29 .16 .105 1"/>
+    <material name="teal" rgba=".065 .36 .39 1"/>
+    <material name="aqua" rgba=".26 .61 .60 1"/>
+    <material name="ochre" rgba=".98 .63 .11 1"/>
+    <material name="linen" rgba=".95 .89 .76 1"/>
+    <material name="slate" rgba=".28 .39 .51 1"/>
+  </asset>
+  <worldbody>
+    <body name="room">
+      <geom type="box" pos="0 2.53 .85" size="3 .03 .85" material="linen"/>
+      <geom type="box" pos="-3.03 0 .85" size=".03 2.56 .85" material="linen"/>
+      <geom type="box" pos="0 -2.53 .07" size="3 .03 .07" material="walnut"/>
+      <geom type="box" pos="3.03 0 .07" size=".03 2.56 .07" material="walnut"/>
+      <geom type="box" pos="0 2.49 .045" size="3 .01 .045" material="oak"/>
+      <geom type="box" pos="-2.99 0 .045" size=".01 2.5 .045" material="oak"/>
+    </body>
+    <camera name="overview" pos="0 0 7" fovy="55"/>
+    <camera name="pickup" pos=".13 -.38 .21" xyaxes="1 0 0 0 .32 .95"/>
+  </worldbody>
+</room>

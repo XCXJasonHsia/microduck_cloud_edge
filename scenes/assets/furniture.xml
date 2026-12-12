@@ -1,0 +1,53 @@
+<library>
+  <!-- Local origin at floor level. All dimensions in metres, box sizes are half extents. -->
+  <body name="sofa">
+    <geom type="box" pos="0 0 .13" size=".80 .365 .115" material="walnut"/>
+    <geom type="box" pos="0 .296 .475" size=".8 .075 .27" material="teal"/>
+    <geom type="box" pos="-.73 0 .36" size=".07 .36 .15" material="teal"/>
+    <geom type="box" pos=".73 0 .36" size=".07 .36 .15" material="teal"/>
+    <geom type="box" pos="-.33 -.073 .305" size=".326 .287 .06" material="aqua"/>
+    <geom type="box" pos=".33 -.073 .305" size=".326 .287 .06" material="aqua"/>
+    <geom type="box" pos="-.45 .10 .52" size=".15 .055 .15" euler="-.23 0 -.15" material="ochre"/>
+    <geom type="box" pos=".43 .10 .52" size=".15 .055 .15" euler="-.23 0 .15" material="linen"/>
+  </body>
+  <body name="table">
+    <geom type="box" pos="0 0 .39" size=".4 .25 .018" material="oak"/>
+    <geom type="box" pos="-.35 -.20 .186" size=".022 .022 .186" material="walnut"/>
+    <geom type="box" pos="-.35 .20 .186" size=".022 .022 .186" material="walnut"/>
+    <geom type="box" pos=".35 -.20 .186" size=".022 .022 .186" material="walnut"/>
+    <geom type="box" pos=".35 .20 .186" size=".022 .022 .186" material="walnut"/>
+  </body>
+  <body name="chair">
+    <geom type="box" pos="0 0 .42" size=".22 .22 .025" material="ochre"/>
+    <geom type="box" pos="0 .2 .69" size=".22 .02 .12" material="ochre"/>
+    <geom type="box" pos="-.19 -.19 .20" size=".018 .018 .20" material="walnut"/>
+    <geom type="box" pos=".19 -.19 .20" size=".018 .018 .20" material="walnut"/>
+    <geom type="box" pos="-.19 .19 .34" size=".018 .018 .34" material="walnut"/>
+    <geom type="box" pos=".19 .19 .34" size=".018 .018 .34" material="walnut"/>
+  </body>
+  <body name="cabinet">
+    <geom type="box" pos="0 0 .4" size=".4 .2 .4" material="walnut"/>
+    <geom type="box" pos="-.195 -.21 .41" size=".19 .01 .37" material="oak"/>
+    <geom type="box" pos=".195 -.21 .41" size=".19 .01 .37" material="oak"/>
+    <geom type="sphere" pos="-.04 -.23 .48" size=".019" material="ochre"/>
+    <geom type="sphere" pos=".04 -.23 .48" size=".019" material="ochre"/>
+  </body>
+  <body name="bookshelf">
+    <geom type="box" pos="0 .16 .75" size=".6 .015 .75" material="walnut"/>
+    <geom type="box" pos="-.585 0 .75" size=".015 .16 .75" material="oak"/>
+    <geom type="box" pos=".585 0 .75" size=".015 .16 .75" material="oak"/>
+    <geom type="box" pos="0 0 .03" size=".57 .16 .03" material="oak"/>
+    <geom type="box" pos="0 0 .39" size=".57 .16 .015" material="oak"/>
+    <geom type="box" pos="0 0 .75" size=".57 .16 .015" material="oak"/>
+    <geom type="box" pos="0 0 1.11" size=".57 .16 .015" material="oak"/>
+    <geom type="box" pos="0 0 1.485" size=".57 .16 .015" material="oak"/>
+    <geom type="box" pos="-.39 0 .19" size=".14 .11 .13" material="teal"/>
+    <geom type="box" pos=".28 0 .51" size=".22 .12 .105" material="linen"/>
+    <geom type="box" pos="-.47 0 .90" size=".08 .105 .135" material="ochre"/>
+    <geom type="box" pos="-.29 0 .88" size=".094 .10 .115" material="aqua"/>
+    <geom type="box" pos=".25 0 1.22" size=".19 .115 .095" material="teal"/>
+  </body>
+  <body name="rug">
+    <geom type="box" size=".80 .54 .0015" pos="0 0 .0015" material="aqua" friction="1.3 .005 .001"/>
+  </body>
+</library>

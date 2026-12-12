@@ -1,0 +1,9 @@
+# Copy to deepseek.local.yaml before entering credentials. *.local.yaml is ignored by Git.
+backend:
+  type: openai_compatible
+  base_url: https://api.deepseek.com
+  model: deepseek-flash
+  api_key: ""
+  api_key_env: DEEPSEEK_API_KEY
+  supports_images: true
+  timeout_s: 20

@@ -1,0 +1,9 @@
+# Coordinates in metres. Furniture faces -Y before yaw rotation.
+objects = [
+  {asset="sofa", position=[-1.36, 2.08, 0]},
+  {asset="rug", position=[-1.36, 1.10, 0]},
+  {asset="table", position=[-1.36, 1.10, 0.003]},
+  {asset="chair", position=[-2.53, 1.04, 0], yaw_deg=75},
+  {asset="bookshelf", position=[0.47, 2.27, 0]},
+  {asset="cabinet", position=[-2.72, -0.40, 0], yaw_deg=90},
+]
